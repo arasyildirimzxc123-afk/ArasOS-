@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Windows 11 Aras Pro Edition</title>
+    <style>
+        :root { --glass: rgba(255, 255, 255, 0.85); --blur: blur(25px); }
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { 
+            background: url('https://4kwallpapers.com/images/wallpapers/windows-11-stock-official-blue-background-3840x2160-5630.jpg') no-repeat center center fixed; 
+            background-size: cover; margin: 0; overflow: hidden; 
+        }
+
+        /* BAŞLAT MENÜSÜ (ORİJİNAL TASARIM) */
+        #startMenu {
+            position: fixed; bottom: -600px; left: 50%; transform: translateX(-50%);
+            width: 520px; height: 550px; background: var(--glass);
+            backdrop-filter: var(--blur); border-radius: 10px; border: 1px solid rgba(0,0,0,0.1);
+            z-index: 10000; transition: bottom 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+            padding: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        #startMenu.active { bottom: 60px; }
+        .start-search { width: 100%; padding: 8px; border-radius: 20px; border: 1px solid #ddd; outline: none; margin-bottom: 20px; }
+
+        /* GÖREV ÇUBUĞU */
+        .taskbar { 
+            position: fixed; bottom: 0; width: 100%; height: 48px; 
+            background: var(--glass); backdrop-filter: var(--blur);
+            display: flex; justify-content: center; align-items: center; z-index: 9999;
+        }
+        .task-icons img { width: 34px; height: 34px; margin: 0 6px; cursor: pointer; transition: 0.2s; }
+        .task-icons img:hover { transform: scale(1.15) translateY(-3px); }
+
+        /* MASAÜSTÜ */
+        .desktop { padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+        .icon { width: 80px; text-align: center; color: white; cursor: pointer; }
+        .icon img { width: 46px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5)); }
+        .icon span { font-size: 11px; display: block; margin-top: 5px; text-shadow: 1px 1px 2px black; }
+
+        /* PENCERELER */
+        .window { 
+            position: absolute; top: 10%; left: 15%; width: 70%; height: 75%; 
+            background: white; border-radius: 8px; display: none; flex-direction: column; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4); overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="desktop">
+        <div class="icon" onclick="openWin('store')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Microsoft_Store_Windows_11_logo.svg">
+            <span>Store</span>
+        </div>
+        <div class="icon" onclick="openWin('pc')">
+            <img src="https://img.icons8.com/color/512/monitor.png">
+            <span>Bu Bilgisayar</span>
+        </div>
+    </div>
+
+    <div id="startMenu">
+        <input type="text" class="start-search" placeholder="Uygulama, ayar ve belge arayın">
+        <div style="font-size: 14px; font-weight: bold; margin-bottom: 15px;">Sabitlendi</div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center;">
+            <div><img src="https://img.icons8.com/color/512/microsoft-edge.png" width="40"><br><small>Edge</small></div>
+            <div><img src="https://img.icons8.com/color/512/minecraft-main.png" width="40"><br><small>Minecraft</small></div>
+            <div><img src="https://img.icons8.com/color/512/roblox.png" width="40"><br><small>Roblox</small></div>
+        </div>
+    </div>
+
+    <div id="store" class="window">
+        <div style="background:#f3f3f3; padding:10px; display:flex; justify-content:space-between;">
+            <span>Microsoft Store</span><span onclick="closeWin('store')" style="cursor:pointer">✕</span>
+        </div>
+        <iframe src="https://www.xbox.com/tr-TR/games/all-games" style="flex-grow:1; border:none;"></iframe>
+    </div>
+
+    <div class="taskbar">
+        <div class="task-icons">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Windows_logo_-_2021.svg" onclick="toggleStart()">
+            <img src="https://img.icons8.com/color/512/search--v1.png">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Microsoft_Store_Windows_11_logo.svg" onclick="openWin('store')">
+            <img src="https://img.icons8.com/color/512/folder-invoices--v1.png" onclick="openWin('pc')">
+        </div>
+    </div>
+
+    <script>
+        function toggleStart() {
+            document.getElementById('startMenu').classList.toggle('active');
+        }
+        function openWin(id) { 
+            document.getElementById(id).style.display = 'flex'; 
+            document.getElementById('startMenu').classList.remove('active');
+        }
+        function closeWin(id) { document.getElementById(id).style.display = 'none'; }
+        
+        // Masaüstüne tıklayınca başlat menüsünü kapat
+        document.querySelector('.desktop').onclick = function() {
+            document.getElementById('startMenu').classList.remove('active');
+        };
+    </script>
+</body>
+</html>
